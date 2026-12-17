@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunbeam Infotech</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+        }
+
+        input, select, textarea, label {
+            color: black;
+            background-color: white;
+        }
+    </style>
+</head>
+<body class="m-0 p-0" style="background-color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <div class="col-12 d-flex justify-content-between align-items-center px-4" style="background-color: steelblue; height: 60px;">
+        <div class="d-flex align-items-center gap-3">
+            <div class="logo-circle rounded-circle d-flex justify-content-center align-items-center fs-lg">S</div>
+            <div style="color: white; line-height: 1.2;">
+                <strong>Sunbeam Infotech</strong><br>
+                <small style="font-size: 11px;">Empowering Careers Through Technology</small>
+            </div>
+        </div>
+
+        <div class="d-flex gap-4">
+            <a href="#home" style="color: white; text-decoration: none;">Home</a>
+            <a href="#courses" style="color: white; text-decoration: none;">Courses</a>
+            <a href="#admission" style="color: white; text-decoration: none;">Admission</a>
+            <a href="#contact" style="color: white; text-decoration: none;">Contact</a>
+        </div>
+    </div>
+
+    <div id="home" class="col-12 d-flex flex-column justify-content-center align-items-center px-3" style="height: 300px; background-image: linear-gradient(rgba(19, 44, 84, 0.72), rgba(19, 44, 84, 0.72)), url(sunbeam.jpg); background-repeat: no-repeat; background-size: cover; background-position: center;">
+        <h2 style="color: white; font-weight: 700;">Welcome to Sunbeam Infotech</h2>
+        <p class="mb-4" style="max-width: 600px; color: white; text-align: center;">Build your future with quality education, expert faculty, industry-oriented training and excellent career opportunities.</p>
+        <a href="#admission" class="btn" style="background-color: gold; color: black; font-weight: bold;">Apply for Admission</a>
+    </div>
+
+    <div id="courses" class="col-12 py-8 px-4" style="text-align: center; background-color: aliceblue;">
+        <div class="container">
+            <h3 style="color: black; font-weight: 700;">Our Courses</h3>
+            <p class="mb-6" style="color: black;">Explore our popular undergraduate programs</p>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 md:col-4">
+                    <div class="shadow p-4 h-100" style="color: black; border-radius: 10px; background-color: white; border-bottom: 5px solid goldenrod;">
+                        <p class="mb-2" style="font-size: 42px;">💻</p>
+                        <p class="fw-bold mb-2" style="color: black; font-size: 20px;">CDAC Courses</p>
+                        <p class="mb-0" style="color: black; font-size: 14px;">Professional postgraduate diploma programs designed to develop advanced IT skills and prepare students for careers in the software industry.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 md:col-4">
+                    <div class="shadow p-4 h-100" style="color: black; border-radius: 10px; background-color: white; border-bottom: 5px solid goldenrod;">
+                        <p class="mb-2" style="font-size: 42px;">🎓</p>
+                        <p class="fw-bold mb-2" style="color: black; font-size: 20px;">Internship Courses</p>
+                        <p class="mb-0" style="color: black; font-size: 14px;">Gain practical industry experience through hands-on projects, technical training and real-world application development.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 md:col-4">
+                    <div class="shadow p-4 h-100" style="color: black; border-radius: 10px; background-color: white; border-bottom: 5px solid goldenrod;">
+                        <p class="mb-2" style="font-size: 42px;">📚</p>
+                        <p class="fw-bold mb-2" style="color: black; font-size: 20px;">Modular Courses</p>
+                        <p class="mb-0" style="color: black; font-size: 14px;">Learn specific technologies and programming skills through short-term, focused training programs designed for professional development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admission" class="col-12 py-8 px-4" style="text-align: center; background-color: #d8ebed;">
+        <h3 style="color: steelblue; font-weight: 700;">Admission Enquiry</h3>
+        <p class="mb-6" style="color: steelblue;">Fill out the form below to enquire about admissions.</p>
+
+        <form class="d-flex flex-column gap-3 p-6 shadow mx-auto" style="background-color: #ffffff; border-radius: 20px; width: 100%; max-width: 480px;">
+            <div style="text-align: left;">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div style="text-align: left;">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div style="text-align: left;">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="Enter your phone number" required>
+            </div>
+            <div style="text-align: left;">
+                <label for="courseSelect" class="form-label">Select Course</label>
+                <select id="courseSelect" class="form-control" required>
+                    <option value="">-- Select a Course --</option>
+                    <option value="cdac">CDAC Courses</option>
+                    <option value="internship">Internship Courses</option>
+                    <option value="modular">Modular Courses</option>
+                </select>
+            </div>
+            <div style="text-align: left;">
+                <label for="address" class="form-label">Address</label>
+                <textarea id="address" class="form-control" rows="4" placeholder="Enter your address" required></textarea>
+            </div>
+
+            <div class="vstack gap-2 mt-3">
+                <button type="submit" class="btn-solid theme-primary" style="background-color: steelblue;">Submit Enquiry</button>
+            </div>
+        </form>
+    </div>
+
+    <footer id="contact" class="w-100 text-center pt-6 pb-4 px-4 m-0" style="background-color: steelblue; color: white;">
+        <h5 class="fw-bold mb-2" style="color: white;">Sunbeam Infotech</h5>
+        <p class="mb-1" style="font-size: 14px; color: white;">Address: Pune, Maharashtra, India</p>
+        <p class="mb-1" style="font-size: 14px; color: white;">Email: info@sunbeaminfo.in</p>
+        <p class="mb-4" style="font-size: 14px; color: white;">Phone: +91 20 2440 3095</p>
+
+        <hr style="border-color: rgba(255, 255, 255, 0.3);">
+
+        <p class="mb-0" style="font-size: 12px; color: white;">&copy; 2026 Sunbeam Infotech. All Rights Reserved.</p>
+    </footer>
+
+
+</body>
+</html>
