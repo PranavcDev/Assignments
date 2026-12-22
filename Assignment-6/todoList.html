@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+
+    <link rel="stylesheet" href="bootstrap.min.css">
+
+    <style>
+        .css{
+          color: black;
+          background-color: white;
+        }
+        .completed-task {
+          text-decoration: line-through;
+          color: gray;
+        }
+        .completed-row {
+          background-color: rgb(219, 245, 224) !important;
+        }
+        .form-check-input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border: 2px solid gray;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            appearance: auto;
+            -webkit-appearance: auto;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(238, 221, 251);">
+    <div style="background-color: white;border: 1px solid black;border-radius: 10px;text-align: center;width: 35%;margin-left: 32.5%;margin-top: 10%;align-items: center;">
+        <h2 style="font-family: Georgia, 'Times New Roman', Times, serif;color: black;margin-top: 20px;margin-bottom: 20px;">📋 To-Do List</h2>
+        
+        <div class="col-12 mx-3" style="display: flex;">
+            <div class="col-8">
+                <input type="text" class="form-control shadow-sm p-3 bg-body rounded css" id="taskInput" placeholder="Enter a task...">
+            </div>
+            <div class="col-3" style="margin-left: 10px;">
+                <button type="button" onclick="addTask()" class="btn btn-primary p-3" style="background-color: rgb(111, 66, 193); border: none;">+ Add Task</button>
+            </div>
+        </div>
+
+        <div class="col-12" style="display: flex;justify-content: space-around;margin-top: 25px; margin-bottom: 20px;">
+            <div style="background-color: rgb(232, 240, 254);color: rgb(26, 115, 232);padding: 10px 20px;border-radius: 8px;font-weight: bold;">
+                Total Tasks: <span id="totalTasks">0</span>
+            </div>
+            <div style="background-color: rgb(230, 244, 234);color: rgb(24, 128, 56);padding: 10px 20px;border-radius: 8px;font-weight: bold;">
+                Completed: <span id="completedTasks">0</span>
+            </div>
+        </div>
+
+        <div id="taskList" style="padding: 0 25px;">
+            
+        </div>
+    </div>
+
+    <script>
+        let total = 0
+        let completed = 0
+
+        function updateCount() {
+            document.getElementById("totalTasks").innerText = total;
+            document.getElementById("completedTasks").innerText = completed;
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+
+            let taskHTML = `
+                <div class="task-row" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid lightgray; border-radius: 8px; padding: 10px 15px; margin-bottom: 10px; background-color: white;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox"
+                            class="form-check-input"
+                            onchange="toggleTask(this)"
+                            style="width: 22px; height: 22px; background-color: white; border: 2px solid gray; cursor: pointer;">
+                        <span style="font-weight: bold;color: black">${taskText}</span>
+                    </div>
+                    <button type="button" class="btn-solid theme-danger" onclick=deleteTask(this)>🗑️</button>
+                </div>
+            `;
+
+            document.getElementById("taskList").insertAdjacentHTML("beforeend", taskHTML);
+
+            total++;
+            updateCount();
+            input.value = "";
+        }
+
+        function toggleTask(checkbox) {
+            let row = checkbox.closest(".task-row");
+            let span = checkbox.nextElementSibling;
+
+            if (checkbox.checked) {
+                span.classList.add("completed-task");
+                row.classList.add("completed-row");
+                completed++;
+            } else {
+                span.classList.remove("completed-task");
+                row.classList.remove("completed-row");
+                completed--;
+            }
+            updateCount();
+        }
+
+        function deleteTask(button) {
+            let row = button.closest(".task-row");
+            let checkbox = row.querySelector("input[type='checkbox']");
+
+            if (checkbox.checked) {
+                completed--;
+            }
+            total--;
+            row.remove();
+            updateCount();
+        }
+        
+    </script>
+</body>
+</html>

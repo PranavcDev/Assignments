@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+    <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+<body style="background-color: aliceblue;">
+    <div class="shadow p-3 bg-body rounded" style="background-color: white;border-radius: 10px;text-align: center;width: 30%;margin-left: 35%;margin-top: 10%;align-items: center;">
+        <h2 style="font-family: Georgia, 'Times New Roman', Times, serif;color: black;margin-top: 20px;">🧮 Counter Application</h2>
+        <div style="background-color: rgb(208, 208, 203);width: 80%;margin-left: 10%;border-radius: 10px;margin-top: 30px;height: 50px;">
+            <h1 id="counter_id" style="color: black;">0</h1>
+        </div>
+
+        <div class="col-12" style="display: flex;margin-top: 30px; margin-bottom: 30px;">
+            <div class="col-4">
+                <button type="button" class="btn-solid theme-danger" onclick=decrement()>- Decrement</button>
+            </div>
+            <div class="col-4">
+                <button type="button" class="btn-solid theme-success" onclick=increment()>+ Increment</button>
+            </div>
+            <div class="col-4">
+                <button type="button" class="btn-solid theme-secondary" onclick=reset()>🔁 Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let n = 0
+
+        function alterCSS(n){
+            const element = document.getElementById("counter_id")
+            if(n < 0)
+                element.style.color = "red"
+            else if(n > 0)
+                element.style.color = "green"
+            else
+                element.style.color = "black"
+        }
+
+        function decrement(){
+            n--
+            const num = document.getElementById("counter_id")
+
+            num.innerText = n
+            alterCSS(n)
+        }
+
+        function increment(){
+            n++
+            const num = document.getElementById("counter_id")
+
+            num.innerText = n
+            alterCSS(n)
+        }
+
+        function reset(){
+            n = 0
+            const num = document.getElementById("counter_id")
+
+            num.innerText = n
+            alterCSS(n)
+        }
+    </script>
+</body>
+</html>
